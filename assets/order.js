@@ -98,6 +98,35 @@ function show(text, kind = "info") { msg.textContent = text; msg.className = `ms
 const bar = $("#progress");
 function progress(p) { bar.classList.add("show"); $("i", bar).style.width = `${Math.round(p * 100)}%`; }
 
+// ---- 배경음악 ----
+let bgmFile = null;
+{
+  const box = $("#bgmBox"), inp = $("#bgmInput"), drop = $("#bgmDrop"), list = $("#bgmList");
+  const AUDIO = ["mp3", "m4a", "wav", "aac"];
+  $$("input[name=bgm_mode]").forEach((r) => r.addEventListener("change", () => box.classList.toggle("hidden", r.value !== "첨부" || !r.checked)));
+  const render = () => {
+    list.innerHTML = "";
+    if (!bgmFile) return;
+    const li = document.createElement("li");
+    li.innerHTML = `<span></span><button type="button">빼기</button>`;
+    li.firstChild.textContent = `🎵 ${bgmFile.name} (${fmtSize(bgmFile.size)})`;
+    li.lastChild.onclick = () => { bgmFile = null; render(); };
+    list.appendChild(li);
+  };
+  const pick = (f) => {
+    if (!f) return;
+    if (!AUDIO.includes(extOf(f.name))) return show("배경음악은 mp3, m4a, wav 파일만 올릴 수 있습니다.", "err");
+    if (f.size > MAX_SIZE) return show("음악 파일이 50MB보다 큽니다. 링크로 적어 주세요.", "err");
+    bgmFile = f; render();
+  };
+  drop.addEventListener("click", () => inp.click());
+  drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inp.click(); } });
+  inp.addEventListener("change", () => { pick(inp.files[0]); inp.value = ""; });
+  ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", (e) => pick(e.dataTransfer.files[0]));
+}
+
 function uuid() {
   if (crypto.randomUUID) return crypto.randomUUID();
   return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) =>
@@ -119,6 +148,7 @@ form.addEventListener("submit", async (e) => {
     if (!v(k)) { show(`${label} 적어 주세요.`, "err"); form.elements[k].focus(); return; }
   }
   if (v("phone").replace(/[^0-9]/g, "").length < 9) { show("휴대폰 번호를 다시 확인해 주세요.", "err"); form.elements.phone.focus(); return; }
+  if (v("bgm_mode") === "첨부" && !bgmFile && !v("bgm_link")) { show("배경음악 파일을 올리시거나 링크를 적어 주세요. (없으면 '알아서 골라 주세요'를 고르세요)", "err"); return; }
   if (!fd.get("agree_privacy") || !fd.get("agree_rights")) { show("맨 아래 동의 항목 두 개에 체크해 주세요.", "err"); return; }
   if (!sb) { show(`지금은 온라인 접수가 준비 중입니다. ${CFG.PHONE} 으로 전화 주세요.`, "err"); return; }
 
@@ -139,6 +169,17 @@ form.addEventListener("submit", async (e) => {
       uploaded.push({ path, name: f.name, size: f.size, type: f.type });
     }
 
+    // 1-1) 배경음악 올리기 (원하는 음악이 있어요)
+    if (v("bgm_mode") === "첨부" && bgmFile) {
+      show(`배경음악을 올리는 중입니다… ${bgmFile.name}`, "info");
+      const path = `orders/${id}/bgm.${extOf(bgmFile.name) || "mp3"}`;
+      const { error } = await sb.storage.from(CFG.BUCKET || "manuscripts").upload(path, bgmFile, {
+        contentType: "application/octet-stream", upsert: false,
+      });
+      if (error) throw Object.assign(new Error(error.message), { where: "upload", file: bgmFile.name });
+      uploaded.push({ path, name: bgmFile.name, size: bgmFile.size, type: bgmFile.type, role: "bgm" });
+    }
+
     // 2) 의뢰 내용 넣기
     show("의뢰서를 보내는 중입니다…", "info");
     progress(files.length / (files.length + 1));
@@ -152,6 +193,9 @@ form.addEventListener("submit", async (e) => {
       options: [
         ...fd.getAll("options").map(String),
         ...(fd.get("voice") ? [`목소리: ${fd.get("voice")} (${form.querySelector("input[name=voice]:checked")?.dataset.name || ""})`] : []),
+        ...(v("voice_note") ? [`목소리 요청: ${v("voice_note")}`] : []),
+        `배경음악: ${v("bgm_mode") || "알아서"}`,
+        ...(v("bgm_mode") === "첨부" && v("bgm_link") ? [`배경음악 링크: ${v("bgm_link")}`] : []),
       ],
       manuscript_link: v("manuscript_link") || null, files: uploaded,
       highlights: v("highlights") || null, avoid: v("avoid") || null,

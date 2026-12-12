@@ -158,6 +158,26 @@
           <div class="voice"><label><input type="radio" name="voice" value="Charon" data-name="남성 · 차분" checked><span>남성 · 차분</span></label><button type="button" class="play" data-src="voices/Charon.mp3" aria-label="남성 차분 목소리 듣기">▶</button></div>
           <div class="voice"><label><input type="radio" name="voice" value="Algenib" data-name="남성 · 중후"><span>남성 · 중후</span></label><button type="button" class="play" data-src="voices/Algenib.mp3" aria-label="남성 중후 목소리 듣기">▶</button></div>
         </div>
+        <label class="f" style="margin-top:10px">원하는 목소리 느낌이 따로 있다면 <small>(선택)</small>
+          <input type="text" name="voice_note" maxlength="200" placeholder="예: 60대 목사님처럼 느리고 따뜻하게, 젊고 밝은 여성"></label>
+      </div>
+
+      <div class="group">
+        <h3>배경음악</h3>
+        <div class="chips">
+          <label><input type="radio" name="bgm_mode" value="알아서" checked><span>알아서 골라 주세요</span></label>
+          <label><input type="radio" name="bgm_mode" value="첨부"><span>원하는 음악이 있어요</span></label>
+          <label><input type="radio" name="bgm_mode" value="없음"><span>음악 없이</span></label>
+        </div>
+        <div id="bgmBox" class="hidden">
+          <div class="drop" id="bgmDrop" tabindex="0" role="button" aria-label="음악 파일 고르기">
+            🎵 음악 파일 고르기 <small>mp3·m4a·wav · 50MB까지 · 1곡</small>
+            <input type="file" id="bgmInput" class="hidden" accept=".mp3,.m4a,.wav,.aac">
+          </div>
+          <ul class="files" id="bgmList"></ul>
+          <label class="f">또는 음악 링크<input type="url" name="bgm_link" maxlength="500" placeholder="음원 구매·다운로드 주소 등"></label>
+          <p class="hint">저작권 걱정이 없는 음악만 보내 주세요 (직접 만든 곡, 상업적 사용이 허락된 음원).</p>
+        </div>
       </div>
 
       <div class="group">
