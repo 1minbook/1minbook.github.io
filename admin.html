@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>1분 책방 · 의뢰 관리</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./">1분 <span>책방</span> <small style="font-size:14px;color:var(--sub)">의뢰 관리</small></a>
+    <nav><a href="#" id="logout" class="hidden">로그아웃</a></nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding:32px 20px">
+  <div id="loginBox" class="card" style="max-width:420px;margin:40px auto">
+    <h3>관리자 로그인</h3>
+    <p class="note" style="margin-top:0">'쇼츠 도우미' 사이트의 관리자 계정으로 로그인합니다.</p>
+    <form id="loginForm">
+      <label class="f">이메일<input type="email" name="email" required autocomplete="username"></label>
+      <label class="f">비밀번호<input type="password" name="password" required autocomplete="current-password"
+        style="width:100%;margin-top:6px;padding:12px 14px;font:inherit;border:1.5px solid var(--line);border-radius:10px"></label>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">로그인</button>
+    </form>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+
+  <div id="board" class="hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <h2 style="margin:0">의뢰 목록 <span class="badge" id="count"></span></h2>
+      <div>
+        <select id="filter" style="width:auto;margin:0">
+          <option value="">전체</option><option>접수</option><option>상담중</option><option>샘플제작</option>
+          <option>제작중</option><option>납품완료</option><option>취소</option>
+        </select>
+        <button class="btn ghost" id="reload" style="padding:10px 16px">새로 고침</button>
+      </div>
+    </div>
+    <div class="msg" id="boardMsg"></div>
+    <div style="overflow-x:auto">
+      <table class="orders">
+        <thead><tr><th>접수일</th><th>상태</th><th>책 제목</th><th>의뢰인</th><th>연락처</th><th>상품</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="card detail hidden" id="detail" style="margin-top:16px"></div>
+  </div>
+</main>
+<script type="module" src="assets/admin.js"></script>
+</body>
+</html>
