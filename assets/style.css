@@ -133,6 +133,18 @@ details.more summary { cursor: pointer; font-size: 14px; color: var(--accent); f
 .done { text-align: center; padding: 32px 20px; }
 .done h3 { font-size: 22px; margin: 0 0 8px; }
 
+/* 목소리 고르기 */
+.hint { margin: -4px 0 10px; font-size: 13px; color: var(--sub); }
+.voices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.voice { display: flex; align-items: stretch; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
+.voice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.voice label { flex: 1; display: flex; align-items: center; gap: 8px; padding: 10px; cursor: pointer; font-size: 14px; }
+.voice input { accent-color: var(--accent); margin: 0; }
+.voice:has(input:checked) span { color: var(--accent); font-weight: 700; }
+.play { border: 0; border-left: 1.5px solid var(--line); background: transparent; width: 46px; font-size: 15px; cursor: pointer; color: var(--accent); }
+.play.on { background: var(--accent); color: #fff; }
+.play:disabled { color: #c9c0b6; cursor: default; }
+
 /* 바닥글 */
 footer { border-top: 1px solid var(--line); padding: 20px 0 28px; color: var(--sub); font-size: 13px; text-align: center; }
 .foot-contact { margin: 0 0 6px; font-size: 15px; color: var(--ink); }

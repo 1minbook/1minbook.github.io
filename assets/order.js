@@ -27,6 +27,25 @@ if (CFG.EMAIL) $$(".js-email").forEach((a) => { a.href = "mailto:" + CFG.EMAIL; 
 }
 if (CFG.YOUTUBE) $$(".js-yt").forEach((p) => { $("a", p).href = CFG.YOUTUBE; p.classList.remove("hidden"); });
 
+// ---- 목소리 미리 듣기 ----
+{
+  const audio = new Audio();
+  let cur = null;
+  const stop = () => { audio.pause(); if (cur) { cur.classList.remove("on"); cur.textContent = "▶"; } cur = null; };
+  audio.addEventListener("ended", stop);
+  $$(".play").forEach((b) => {
+    b.addEventListener("click", () => {
+      const r = b.closest(".voice")?.querySelector("input");
+      if (r) r.checked = true;
+      if (cur === b) return stop();
+      stop();
+      audio.src = b.dataset.src;
+      audio.play().then(() => { cur = b; b.classList.add("on"); b.textContent = "■"; })
+        .catch(() => { b.disabled = true; b.title = "미리 듣기 파일을 준비 중입니다"; });
+    });
+  });
+}
+
 let sb = null;
 try {
   if (CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY) {
@@ -129,7 +148,11 @@ form.addEventListener("submit", async (e) => {
       name: v("name"), phone: v("phone"), email: v("email") || null, org: v("org") || null,
       book_title: v("book_title"), author: v("author") || null, publisher: v("publisher") || null,
       pub_date: v("pub_date") || null, buy_link: v("buy_link") || null, genre: v("genre") || null,
-      package: v("package"), options: fd.getAll("options").map(String),
+      package: v("package"),
+      options: [
+        ...fd.getAll("options").map(String),
+        ...(fd.get("voice") ? [`목소리: ${fd.get("voice")} (${form.querySelector("input[name=voice]:checked")?.dataset.name || ""})`] : []),
+      ],
       manuscript_link: v("manuscript_link") || null, files: uploaded,
       highlights: v("highlights") || null, avoid: v("avoid") || null,
       deadline: v("deadline") || null, memo: v("memo") || null,
