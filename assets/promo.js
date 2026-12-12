@@ -1,6 +1,6 @@
 // 날짜별 가격과 1월 할인 이벤트. 날짜·가격은 이 파일 맨 위만 고치면 됩니다.
-// 한국 시간 기준: 이벤트 시작 전에는 HTML에 적힌 지금 가격 그대로,
-// 이벤트 기간에는 새 정가에 취소선 + 할인가, 끝난 뒤에는 새 정가.
+// 한국 시간 기준: 이벤트 기간에만 정가에 취소선 + 할인가와 팝업·띠 배너, 그 밖에는 정가.
+// (index.html 에도 정가가 적혀 있어 이벤트 밖에서는 이 파일이 아무것도 바꾸지 않습니다)
 (function () {
   var START = Date.parse("2027-01-01T00:00:00+09:00");
   var END = Date.parse("2027-02-01T00:00:00+09:00");
@@ -21,8 +21,8 @@
   if (q === "on") t = START + 3 * 86400000;
   if (q === "after") t = END + 1000;
   if (q === "before") t = START - 1000;
-  if (t < START) return;
-  var on = t < END;
+  if (t < START || t >= END) return;
+  var on = true;
 
   function won(n) { return (Math.round(n * 10) / 10) + "만원"; }
   function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
