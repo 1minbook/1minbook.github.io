@@ -184,3 +184,23 @@ table.orders tbody tr { cursor: pointer; }
 .detail dt { color: var(--sub); }
 .detail dd { margin: 0; white-space: pre-wrap; }
 .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; }
+
+/* 1월 할인 이벤트 (assets/promo.js) */
+.pcard .price s.was { font-size: .6em; font-weight: 600; color: var(--sub); margin-right: 2px; }
+.promo-bar { background: var(--accent); color: #fff; text-align: center; font-size: 14px; padding: 8px 12px; line-height: 1.45; }
+.promo-bar a { color: #fff; font-weight: 700; margin-left: 6px; white-space: nowrap; }
+.promo-bar .dday { white-space: nowrap; background: #fff; color: var(--accent); font-weight: 800; border-radius: 999px; padding: 0 8px; margin-left: 2px; }
+.promo-modal { position: fixed; inset: 0; z-index: 100; background: rgba(30,24,20,.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.promo-box { position: relative; background: var(--paper); border-radius: 20px; max-width: 360px; width: 100%; padding: 28px 24px 18px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+.promo-x { position: absolute; top: 8px; right: 12px; border: 0; background: none; font-size: 28px; line-height: 1; color: var(--sub); cursor: pointer; padding: 4px; }
+.promo-badge { display: inline-block; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; border-radius: 999px; padding: 2px 12px; }
+.promo-box h2 { margin: 10px 0 14px; font-size: 22px; line-height: 1.35; }
+.promo-box h2 em { font-style: normal; color: var(--accent); font-size: 1.25em; }
+.promo-box ul { list-style: none; margin: 0 0 12px; padding: 0; text-align: left; }
+.promo-box li { display: flex; align-items: baseline; gap: 8px; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+.promo-box li span { flex: 1; }
+.promo-box li s { color: var(--sub); font-size: 14px; }
+.promo-box li b { color: var(--accent); font-size: 18px; }
+.promo-box p { margin: 0; font-size: 13px; color: var(--sub); }
+.promo-hide { display: block; margin-top: 12px; font-size: 13px; color: var(--sub); cursor: pointer; }
+@media (max-width: 600px) { .promo-bar { font-size: 13px; } .promo-bar .promo-until { display: none; } }
