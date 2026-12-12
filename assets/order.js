@@ -15,6 +15,16 @@ $$(".js-tel").forEach((a) => (a.href = telHref));
 $$(".js-tel-text").forEach((a) => (a.textContent = "📞 " + (CFG.PHONE || "")));
 if (CFG.KAKAO) $$(".js-kakao").forEach((a) => { a.href = CFG.KAKAO; a.classList.remove("hidden"); });
 if (CFG.EMAIL) $$(".js-email").forEach((a) => { a.href = "mailto:" + CFG.EMAIL; a.classList.remove("hidden"); });
+// 실적 칸: config 에 넣은 실제 숫자 (비어 있으면 숨김)
+{
+  const S = CFG.STATS || {};
+  if (S.VIEWS || S.SALES) {
+    $("#statViews").textContent = S.VIEWS || "-";
+    $("#statSales").textContent = S.SALES || "-";
+    $("#statSrc").textContent = S.SOURCE || "";
+    $("#stats").classList.remove("hidden");
+  }
+}
 if (CFG.YOUTUBE) $$(".js-yt").forEach((p) => { $("a", p).href = CFG.YOUTUBE; p.classList.remove("hidden"); });
 
 let sb = null;

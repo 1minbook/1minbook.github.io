@@ -115,3 +115,17 @@ table.orders tbody tr { cursor: pointer; }
 .detail dt { color: var(--sub); }
 .detail dd { margin: 0; white-space: pre-wrap; }
 .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; }
+
+/* 실적 칸 */
+.stats { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;
+  background: linear-gradient(135deg, #b8502f, #d9774f); color: #fff; border-radius: var(--radius);
+  padding: 34px 22px 22px; box-shadow: 0 12px 30px rgba(184, 80, 47, .25); }
+.stat { text-align: center; }
+.stat b { display: block; font-size: clamp(28px, 7vw, 44px); font-weight: 900; line-height: 1.15; letter-spacing: -0.03em; }
+.stat span { font-size: 15px; opacity: .92; }
+.stat-src { grid-column: span 2; margin: 4px 0 0; text-align: center; font-size: 12px; opacity: .85; }
+.demo-tag { position: absolute; top: 8px; right: 10px; background: #fff; color: var(--accent); font-size: 12px; font-weight: 800; padding: 2px 10px; border-radius: 999px; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 8px; text-align: center; }
+.facts b { display: block; font-size: 20px; }
+.facts span { font-size: 13px; color: var(--sub); }
