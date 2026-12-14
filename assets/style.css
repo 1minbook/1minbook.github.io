@@ -204,3 +204,4 @@ table.orders tbody tr { cursor: pointer; }
 .promo-box p { margin: 0; font-size: 13px; color: var(--sub); }
 .promo-hide { display: block; margin-top: 12px; font-size: 13px; color: var(--sub); cursor: pointer; }
 @media (max-width: 600px) { .promo-bar { font-size: 13px; } .promo-bar .promo-until { display: none; } }
+footer .biz { margin: 14px 0 0; font-size: 11.5px; line-height: 1.7; color: var(--sub); opacity: .85; word-break: keep-all; }
