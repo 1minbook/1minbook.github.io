@@ -205,3 +205,8 @@ table.orders tbody tr { cursor: pointer; }
 .promo-hide { display: block; margin-top: 12px; font-size: 13px; color: var(--sub); cursor: pointer; }
 @media (max-width: 600px) { .promo-bar { font-size: 13px; } .promo-bar .promo-until { display: none; } }
 footer .biz { margin: 14px 0 0; font-size: 11.5px; line-height: 1.7; color: var(--sub); opacity: .85; word-break: keep-all; }
+.refund { margin: 16px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; font-size: 13px; color: var(--sub); line-height: 1.6; }
+.refund strong { color: var(--ink, inherit); }
+.refund .sub { font-size: 12px; }
+.refund ul { margin: 6px 0 0; padding-left: 18px; }
+.refund b { color: var(--accent, inherit); }

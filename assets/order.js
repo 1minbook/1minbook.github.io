@@ -149,7 +149,7 @@ form.addEventListener("submit", async (e) => {
   }
   if (v("phone").replace(/[^0-9]/g, "").length < 9) { show("휴대폰 번호를 다시 확인해 주세요.", "err"); form.elements.phone.focus(); return; }
   if (v("bgm_mode") === "첨부" && !bgmFile && !v("bgm_link")) { show("배경음악 파일을 올리시거나 링크를 적어 주세요. (없으면 '알아서 골라 주세요'를 고르세요)", "err"); return; }
-  if (!fd.get("agree_privacy") || !fd.get("agree_rights")) { show("맨 아래 동의 항목 두 개에 체크해 주세요.", "err"); return; }
+  if (!fd.get("agree_privacy") || !fd.get("agree_rights") || !fd.get("agree_refund")) { show("맨 아래 동의 항목 세 개에 모두 체크해 주세요.", "err"); return; }
   if (!sb) { show(`지금은 온라인 접수가 준비 중입니다. ${CFG.PHONE} 으로 전화 주세요.`, "err"); return; }
 
   btn.disabled = true;
