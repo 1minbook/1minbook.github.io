@@ -32,7 +32,7 @@
     <p>원고만 주세요. 책 속 가장 좋은 장면을 골라 1분 쇼츠로 만들어 드립니다.</p>
     <div class="cta">
       <a class="btn" href="#order">의뢰서 작성하기</a>
-      <a class="btn ghost js-tel" href="#">📞 전화 문의</a>
+      <a class="btn ghost js-sms" href="#">💬 상담 문의</a>
     </div>
   </div>
 
@@ -40,7 +40,7 @@
     <h2>이렇게 진행됩니다</h2>
     <ol class="steps">
       <li><b>의뢰서 작성</b><span>책 정보와 원고를 올려 주세요</span></li>
-      <li><b>상담 전화</b><span>1~2일 안에 연락드려 내용·일정을 정합니다</span></li>
+      <li><b>상담 문의</b><span>1~2일 안에 문자로 연락드려 내용·일정을 정합니다</span></li>
       <li><b>제작·납품</b><span>대본부터 썸네일까지 약 2주</span></li>
     </ol>
   </section>
@@ -67,6 +67,11 @@
   <section class="wrap" id="price">
     <h2>가격</h2>
     <div class="prices">
+      <div class="pcard one">
+        <h3>한 편</h3>
+        <div class="price" data-p="one">4.9만원</div>
+        <p>쇼츠 1편 · 부담 없이 시작</p>
+      </div>
       <div class="pcard">
         <h3>맛보기</h3>
         <div class="price" data-p="taste">9.9만원</div>
@@ -88,7 +93,7 @@
         <p>신간 1권 5편 · 정기 계약 상담</p>
       </div>
     </div>
-    <p class="note">모든 상품에 썸네일, 업로드 문구, 책 구매 안내 아웃트로 포함 · <span data-p="extra">추가 쇼츠 편당 2만원</span> · 내레이션 목소리 4가지 중 선택 · 수정 1회 무료</p>
+    <p class="note">모든 상품에 썸네일, 업로드 문구, 책 구매 안내 아웃트로 포함 · <span data-p="extra">추가 쇼츠 편당 2만원</span> · 내레이션 목소리 4가지 중 선택 · 길이 1분 기본, 2분까지 요청 가능 · 수정 1회 무료</p>
     <div class="refund" id="refund">
       <strong>취소·환불 안내</strong> <span class="sub">(주문 제작 영상이라 작업 단계에 따라 달라집니다)</span>
       <ul>
@@ -145,10 +150,18 @@
         <h3>원하시는 상품</h3>
         <div class="chips two">
           <label><input type="radio" name="package" value="상담 후 결정" checked><span>상담 후 결정</span></label>
+          <label><input type="radio" name="package" value="한 편 (1편, 4.9만원)" data-p="one"><span>한 편 4.9만</span></label>
           <label><input type="radio" name="package" value="맛보기 (3편, 9.9만원)" data-p="taste"><span>맛보기 9.9만</span></label>
           <label><input type="radio" name="package" value="기본 (10편, 29만원)" data-p="basic"><span>기본 29만</span></label>
           <label><input type="radio" name="package" value="출간 패키지 (15편, 39만원)" data-p="pack"><span>출간 패키지 39만</span></label>
           <label><input type="radio" name="package" value="출판사 (단건·정기 계약)"><span>출판사 계약</span></label>
+        </div>
+        <div class="sub">쇼츠 길이</div>
+        <div class="chips">
+          <label><input type="radio" name="length" value="1분" checked><span>1분 (기본)</span></label>
+          <label><input type="radio" name="length" value="1분 30초"><span>1분 30초</span></label>
+          <label><input type="radio" name="length" value="2분"><span>2분</span></label>
+          <label><input type="radio" name="length" value="상담 후 결정"><span>상담 후 결정</span></label>
         </div>
         <div class="sub">추가 요청 <small>(여러 개 가능)</small></div>
         <div class="chips">
@@ -212,7 +225,7 @@
 
       <div class="agree">
         <label><input type="checkbox" name="agree_privacy" required> <span>개인정보 수집·이용 동의 <span class="req">*</span>
-          <details><summary>보기</summary>성함·휴대폰·이메일·소속을 의뢰 상담과 제작 연락에만 씁니다. 제작이 끝난 뒤 1년간 보관하고, 원고 파일은 납품 뒤 3개월 안에 지웁니다. 동의하지 않으시면 전화로 상담해 드립니다.</details></span></label>
+          <details><summary>보기</summary>성함·휴대폰·이메일·소속을 의뢰 상담과 제작 연락에만 씁니다. 제작이 끝난 뒤 1년간 보관하고, 원고 파일은 납품 뒤 3개월 안에 지웁니다. 동의하지 않으시면 문자로 상담해 드립니다.</details></span></label>
         <label><input type="checkbox" name="agree_rights" required> <span>원고·사진을 쇼츠 제작에 쓸 권한이 있습니다 (저자 본인 또는 허락받음) <span class="req">*</span></span></label>
         <label><input type="checkbox" name="agree_refund" required> <span><a href="#refund">취소·환불 안내</a>를 확인했습니다 <span class="req">*</span></span></label>
       </div>
@@ -224,15 +237,15 @@
 
     <div class="card done hidden" id="done">
       <h3>의뢰서가 접수되었습니다 🙏</h3>
-      <p>1~2일 안에 <b class="js-done-phone"></b> 번호로 연락드리겠습니다.<br>급하시면 아래 번호로 전화 주세요.</p>
-      <p><a class="btn ghost js-tel" href="#">📞 전화 문의</a></p>
+      <p>1~2일 안에 <b class="js-done-phone"></b> 번호로 연락드리겠습니다.<br>급하시면 아래 번호로 문자 주세요.</p>
+      <p><a class="btn ghost js-sms" href="#">💬 상담 문의</a></p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p class="foot-contact">전화 문의 <a class="js-tel js-tel-text" href="#"></a>
+    <p class="foot-contact">상담 문의 (문자) <a class="js-sms js-tel-text" href="#"></a>
       <a class="js-kakao hidden" href="#" target="_blank" rel="noopener">💬 카카오톡</a>
       <a class="js-email hidden" href="#">✉️ 이메일</a></p>
     1분 책방 · 다음 장이 궁금해지는 1분

@@ -7,13 +7,14 @@
   var RATE = 30;
   // [새 정가, 이벤트가] 만원 단위
   var P = {
+    one: [4.9, 3.4, 1],
     taste: [9.9, 6.9, 3],
     basic: [29, 19.9, 10],
     pack: [39, 27, 15],
     pub: [15, 10.5, 5],
     extra: [2, 1.4]
   };
-  var NAME = { taste: "맛보기", basic: "기본", pack: "출간 패키지" };
+  var NAME = { one: "한 편", taste: "맛보기", basic: "기본", pack: "출간 패키지" };
 
   // 시험용: 주소 끝에 ?promo=before|on|after
   var t = Date.now();
@@ -66,6 +67,7 @@
       '<div class="promo-badge">1월 한 달만</div>' +
       '<h2 id="promoT">1분 책방 오픈 기념<br><em>전 상품 ' + RATE + '% 할인</em></h2>' +
       '<ul>' +
+      '<li><span>한 편</span><s>' + won(P.one[0]) + '</s><b>' + won(P.one[1]) + '</b></li>' +
       '<li><span>맛보기 3편</span><s>' + won(P.taste[0]) + '</s><b>' + won(P.taste[1]) + '</b></li>' +
       '<li><span>기본 10편</span><s>' + won(P.basic[0]) + '</s><b>' + won(P.basic[1]) + '</b></li>' +
       '<li><span>출간 패키지 15편</span><s>' + won(P.pack[0]) + '</s><b>' + won(P.pack[1]) + '</b></li>' +

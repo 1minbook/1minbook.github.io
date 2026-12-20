@@ -78,7 +78,7 @@ section .lead { color: var(--sub); margin: -8px 0 14px; font-size: 15px; }
 .chips-static span { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; }
 
 /* 가격: 2×2 */
-.prices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.prices { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 .pcard { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 14px; }
 .pcard h3 { margin: 0; font-size: 15px; color: var(--sub); font-weight: 600; }
 .pcard .price { font-size: 24px; font-weight: 800; margin: 2px 0; letter-spacing: -0.02em; }
@@ -164,6 +164,7 @@ footer { border-top: 1px solid var(--line); padding: 20px 0 28px; color: var(--s
   .steps b { font-size: 14px; }
   .steps span { font-size: 12px; }
   .prices { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pcard.one { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
   .pcard { padding: 12px; }
   .pcard .price { font-size: 21px; }
   .pcard p { font-size: 12px; }

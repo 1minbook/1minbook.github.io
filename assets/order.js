@@ -1,4 +1,4 @@
-// 1분 책방 의뢰서: 원고를 Supabase 비공개 보관함에 올리고, 의뢰 내용을 book_orders 표에 넣습니다.
+﻿// 1분 책방 의뢰서: 원고를 Supabase 비공개 보관함에 올리고, 의뢰 내용을 book_orders 표에 넣습니다.
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 const CFG = window.BOOK_CONFIG || {};
@@ -12,7 +12,8 @@ const OK_EXT = ["pdf", "hwp", "hwpx", "doc", "docx", "zip", "jpg", "jpeg", "png"
 // ---- 연락처 채우기 ----
 const telHref = "tel:" + String(CFG.PHONE || "").replace(/[^0-9+]/g, "");
 $$(".js-tel").forEach((a) => (a.href = telHref));
-$$(".js-tel-text").forEach((a) => (a.textContent = "📞 " + (CFG.PHONE || "")));
+$$(".js-sms").forEach((a) => (a.href = "sms:" + String(CFG.PHONE || "").replace(/[^0-9+]/g, "")));
+$$(".js-tel-text").forEach((a) => (a.textContent = "💬 " + (CFG.PHONE || "")));
 if (CFG.KAKAO) $$(".js-kakao").forEach((a) => { a.href = CFG.KAKAO; a.classList.remove("hidden"); });
 if (CFG.EMAIL) $$(".js-email").forEach((a) => { a.href = "mailto:" + CFG.EMAIL; a.classList.remove("hidden"); });
 // 실적 칸: config 에 넣은 실제 숫자 (비어 있으면 숨김)
@@ -150,7 +151,7 @@ form.addEventListener("submit", async (e) => {
   if (v("phone").replace(/[^0-9]/g, "").length < 9) { show("휴대폰 번호를 다시 확인해 주세요.", "err"); form.elements.phone.focus(); return; }
   if (v("bgm_mode") === "첨부" && !bgmFile && !v("bgm_link")) { show("배경음악 파일을 올리시거나 링크를 적어 주세요. (없으면 '알아서 골라 주세요'를 고르세요)", "err"); return; }
   if (!fd.get("agree_privacy") || !fd.get("agree_rights") || !fd.get("agree_refund")) { show("맨 아래 동의 항목 세 개에 모두 체크해 주세요.", "err"); return; }
-  if (!sb) { show(`지금은 온라인 접수가 준비 중입니다. ${CFG.PHONE} 으로 전화 주세요.`, "err"); return; }
+  if (!sb) { show(`지금은 온라인 접수가 준비 중입니다. ${CFG.PHONE} 으로 문자 주세요.`, "err"); return; }
 
   btn.disabled = true;
   const id = uuid();
@@ -191,6 +192,7 @@ form.addEventListener("submit", async (e) => {
       pub_date: v("pub_date") || null, buy_link: v("buy_link") || null, genre: v("genre") || null,
       package: v("package"),
       options: [
+        `길이: ${v("length") || "1분"}`,
         ...fd.getAll("options").map(String),
         ...(fd.get("voice") ? [`목소리: ${fd.get("voice")} (${form.querySelector("input[name=voice]:checked")?.dataset.name || ""})`] : []),
         ...(v("voice_note") ? [`목소리 요청: ${v("voice_note")}`] : []),
@@ -213,7 +215,7 @@ form.addEventListener("submit", async (e) => {
   } catch (err) {
     console.error(err);
     const m = String(err.message || "");
-    let text = "보내는 중에 문제가 생겼습니다. 잠시 뒤 다시 시도하시거나 전화 주세요.";
+    let text = "보내는 중에 문제가 생겼습니다. 잠시 뒤 다시 시도하시거나 문자 주세요.";
     if (err.where === "upload" && /mime|type/i.test(m)) text = `"${err.file}" 파일 형식을 받을 수 없습니다. PDF로 바꿔 올리시거나 링크로 적어 주세요.`;
     else if (err.where === "upload" && /size|large|exceed/i.test(m)) text = `"${err.file}" 파일이 너무 큽니다. 공유 링크로 적어 주세요.`;
     else if (/fetch|network/i.test(m)) text = "인터넷 연결을 확인하신 뒤 다시 보내 주세요.";
