@@ -211,3 +211,15 @@ footer .biz { margin: 14px 0 0; font-size: 11.5px; line-height: 1.7; color: var(
 .refund .sub { font-size: 12px; }
 .refund ul { margin: 6px 0 0; padding-left: 18px; }
 .refund b { color: var(--accent, inherit); }
+
+/* 영상 스타일 고르기 */
+.styles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.style { position: relative; display: flex; flex-direction: column; gap: 2px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; padding: 6px; cursor: pointer; font-size: 13px; }
+.style input { position: absolute; opacity: 0; pointer-events: none; }
+.style img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 8px; background: var(--line); }
+.style b { margin-top: 4px; }
+.style small { color: var(--sub); font-size: 11.5px; line-height: 1.35; }
+.style:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+.style:has(input:checked) b { color: var(--accent); }
+.style:has(input:focus-visible) { outline: 2px solid var(--accent); }
+@media (max-width: 600px) { .styles { grid-template-columns: repeat(3, 1fr); gap: 6px; } .style small { display: none; } }

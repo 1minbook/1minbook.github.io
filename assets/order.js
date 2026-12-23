@@ -193,6 +193,7 @@ form.addEventListener("submit", async (e) => {
       package: v("package"),
       options: [
         `길이: ${v("length") || "1분"}`,
+        `스타일: ${v("style") || "알아서"}${form.querySelector("input[name=style]:checked")?.dataset.name && v("style") !== "알아서" ? ` (${form.querySelector("input[name=style]:checked").dataset.name})` : ""}`,
         ...fd.getAll("options").map(String),
         ...(fd.get("voice") ? [`목소리: ${fd.get("voice")} (${form.querySelector("input[name=voice]:checked")?.dataset.name || ""})`] : []),
         ...(v("voice_note") ? [`목소리 요청: ${v("voice_note")}`] : []),
