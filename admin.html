@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>1분 책방 · 의뢰 관리</title>
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+:root {
+  --paper: #faf6ef;
+  --card: #ffffff;
+  --ink: #2a2521;
+  --sub: #6d645c;
+  --line: #e7ded2;
+  --accent: #b8502f;
+  --accent-soft: #f6e6dd;
+  --ok: #2f7a4f;
+  --err: #b3261e;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 16px; line-height: 1.6; word-break: keep-all;
+}
+a { color: inherit; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+.hidden { display: none !important; }
+.req { color: var(--accent); }
+
+/* 머리글 */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(250,246,239,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.logo { font-weight: 800; font-size: 20px; text-decoration: none; letter-spacing: -0.02em; }
+.logo span { color: var(--accent); }
+.top nav a { text-decoration: none; color: var(--sub); margin-left: 16px; font-size: 15px; }
+.top nav a.btn-sm { color: #fff; background: var(--accent); padding: 7px 14px; border-radius: 999px; }
+
+/* 첫 화면 */
+.hero { padding: 56px 20px 40px; text-align: center; }
+.hero .eyebrow { display: inline-block; font-size: 14px; color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 999px; margin-bottom: 14px; }
+.hero h1 { font-size: clamp(26px, 6vw, 44px); line-height: 1.3; margin: 0 0 12px; letter-spacing: -0.03em; }
+.hero p { color: var(--sub); font-size: 17px; margin: 0 auto 22px; max-width: 460px; }
+.cta { display: flex; gap: 10px; justify-content: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; cursor: pointer; font: inherit; font-weight: 700; text-decoration: none;
+  padding: 13px 22px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 16px; white-space: nowrap; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+.btn.block { width: 100%; margin-top: 12px; }
+.btn:disabled { opacity: .5; cursor: wait; }
+
+/* 공통 구역 */
+section { padding: 32px 0; }
+section h2 { font-size: 24px; margin: 0 0 14px; letter-spacing: -0.02em; }
+section .lead { color: var(--sub); margin: -8px 0 14px; font-size: 15px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.card h3 { margin: 0 0 4px; font-size: 18px; }
+.card p { margin: 0; color: var(--sub); font-size: 15px; }
+.note { font-size: 13px; color: var(--sub); margin: 12px 0 0; line-height: 1.55; }
+
+/* 진행 순서: 가로 3칸 */
+.steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; padding: 0; }
+.steps li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 12px; }
+.steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.steps b { display: block; font-size: 16px; }
+.steps span { display: block; font-size: 13px; color: var(--sub); line-height: 1.45; margin-top: 2px; }
+
+/* 실적 칸 */
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;
+  background: linear-gradient(135deg, #b8502f, #d9774f); color: #fff; border-radius: var(--radius);
+  padding: 22px 16px 14px; box-shadow: 0 10px 26px rgba(184, 80, 47, .25); }
+.stat { text-align: center; }
+.stat b { display: block; font-size: clamp(26px, 7vw, 42px); font-weight: 900; line-height: 1.15; letter-spacing: -0.03em; }
+.stat span { font-size: 14px; opacity: .92; }
+.stat-src { grid-column: span 2; margin: 2px 0 0; text-align: center; font-size: 12px; opacity: .85; }
+
+/* 사례 */
+.case { display: flex; gap: 16px; align-items: center; padding: 16px; }
+.case img { width: 96px; border-radius: 6px; box-shadow: 0 6px 16px rgba(0,0,0,.15); flex: none; }
+.case .by { font-size: 14px; margin-bottom: 8px; }
+.case .desc { font-size: 14px; line-height: 1.5; }
+.chips-static { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.chips-static span { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; }
+
+/* 가격: 2×2 */
+.prices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.pcard { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 14px; }
+.pcard h3 { margin: 0; font-size: 15px; color: var(--sub); font-weight: 600; }
+.pcard .price { font-size: 24px; font-weight: 800; margin: 2px 0; letter-spacing: -0.02em; }
+.pcard p { margin: 0; font-size: 13px; color: var(--sub); line-height: 1.45; }
+.pcard.best { border: 2px solid var(--accent); }
+.pcard.best::before { content: "추천"; position: absolute; top: -10px; right: 12px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; padding: 1px 10px; border-radius: 999px; }
+
+/* 의뢰서 */
+form .group { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 12px; }
+form .group > h3 { margin: 0 0 10px; font-size: 17px; }
+.row { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+label.f { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 600; }
+.sub { font-size: 14px; font-weight: 600; margin: 12px 0 6px; }
+.sub small { font-weight: 400; color: var(--sub); }
+input[type=text], input[type=tel], input[type=email], input[type=url], select, textarea {
+  width: 100%; margin-top: 4px; padding: 10px 12px; font: inherit; font-size: 16px; font-weight: 400; color: var(--ink);
+  background: #fff; border: 1.5px solid var(--line); border-radius: 10px; min-width: 0; }
+input::placeholder, textarea::placeholder { color: #aaa197; font-size: 14px; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+textarea { min-height: 64px; resize: vertical; }
+
+/* 선택 칩 */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.chips.two { display: grid; grid-template-columns: 1fr 1fr; }
+.chips label { cursor: pointer; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips span { display: block; text-align: center; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 14px; }
+.chips input:checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.drop { border: 2px dashed var(--line); border-radius: 12px; padding: 14px; text-align: center; cursor: pointer; background: #fff; font-weight: 600; margin-bottom: 10px; }
+.drop small { display: block; font-weight: 400; color: var(--sub); font-size: 12px; margin-top: 2px; }
+.drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.files { list-style: none; padding: 0; margin: 0 0 10px; font-size: 14px; }
+.files li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; background: var(--paper); border-radius: 8px; margin-top: 4px; }
+.files button { border: 0; background: none; color: var(--err); cursor: pointer; font: inherit; }
+details.more summary { cursor: pointer; font-size: 14px; color: var(--accent); font-weight: 600; padding: 2px 0 8px; }
+.agree { padding: 2px 4px; }
+.agree label { display: flex; gap: 8px; font-size: 14px; margin-bottom: 8px; align-items: flex-start; }
+.agree input { margin-top: 4px; accent-color: var(--accent); flex: none; }
+.agree details { display: inline; color: var(--sub); }
+.agree details summary { display: inline; cursor: pointer; text-decoration: underline; margin-left: 4px; }
+.agree details[open] { display: block; font-size: 13px; margin-top: 4px; }
+.msg { display: none; padding: 12px 14px; border-radius: 10px; margin: 10px 0; font-size: 14px; }
+.msg.show { display: block; }
+.msg.info { background: #eef3fb; color: #24456e; }
+.msg.ok { background: #e8f4ec; color: var(--ok); }
+.msg.err { background: #fbeceb; color: var(--err); }
+.progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 8px; display: none; }
+.progress.show { display: block; }
+.progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.done { text-align: center; padding: 32px 20px; }
+.done h3 { font-size: 22px; margin: 0 0 8px; }
+
+/* 바닥글 */
+footer { border-top: 1px solid var(--line); padding: 20px 0 28px; color: var(--sub); font-size: 13px; text-align: center; }
+.foot-contact { margin: 0 0 6px; font-size: 15px; color: var(--ink); }
+.foot-contact a { font-weight: 800; text-decoration: none; margin-left: 6px; }
+
+/* 휴대폰 */
+@media (max-width: 600px) {
+  .wrap { padding: 0 14px; }
+  .hero { padding: 30px 14px 22px; }
+  .hero .eyebrow { font-size: 13px; margin-bottom: 10px; }
+  .hero p { font-size: 15px; margin-bottom: 16px; }
+  .cta .btn { flex: 1; padding: 12px 10px; font-size: 15px; }
+  section { padding: 18px 0; }
+  section h2 { font-size: 20px; margin-bottom: 10px; }
+  .steps { gap: 6px; }
+  .steps li { padding: 10px 8px; }
+  .steps b { font-size: 14px; }
+  .steps span { font-size: 12px; }
+  .prices { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pcard { padding: 12px; }
+  .pcard .price { font-size: 21px; }
+  .pcard p { font-size: 12px; }
+  .case { padding: 12px; gap: 12px; }
+  .case img { width: 78px; }
+  .case h3 { font-size: 16px; }
+  form .group { padding: 14px; margin-bottom: 10px; }
+  .chips span { padding: 7px 10px; font-size: 13px; }
+}
+
+/* 관리자 */
+table.orders { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; font-size: 14px; }
+table.orders th, table.orders td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+table.orders th { background: var(--paper); font-weight: 700; }
+table.orders tr.sel td { background: var(--accent-soft); }
+table.orders tbody tr { cursor: pointer; }
+.detail dl { display: grid; grid-template-columns: 120px 1fr; gap: 6px 14px; margin: 0; }
+.detail dt { color: var(--sub); }
+.detail dd { margin: 0; white-space: pre-wrap; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; }
+
+</style>
+<script>
+// 1분 책방 의뢰 페이지 설정
+// Supabase 연결 정보는 '쇼츠 도우미'(shorts_web/config.js)와 같은 프로젝트를 씁니다.
+// anon(publishable) 키는 공개용이라 웹에 올려도 안전합니다. service_role 키는 절대 넣지 마세요!
+window.BOOK_CONFIG = {
+  SUPABASE_URL: "https://xkkpurtkfgxjuslvatoh.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_CCs9UmDwjX8OTvl8uVrm-Q_vEsMgq6D",
+  BUCKET: "manuscripts",
+
+  // 연락처
+  PHONE: "010-4540-2549",
+  KAKAO: "",          // 카카오톡 오픈채팅 주소 (비워 두면 버튼이 숨겨집니다)
+  EMAIL: "",          // 문의 이메일 (비워 두면 숨겨집니다)
+  YOUTUBE: "",        // 1분 책방 유튜브 채널 주소 (만든 뒤 넣기)
+
+  // 제작 사례 실적: 실제로 확인된 숫자만 넣으세요. 비워 두면 실적 칸이 숨겨집니다.
+  STATS: {
+    VIEWS: "1만 회 돌파",    // 예: "1.2만 회"
+    SALES: "500권 이상",     // 예: "100권 이상"
+    SOURCE: "2026년 12월 기준",
+  },
+};
+
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="https://1minbook.github.io/" target="_blank">1분 <span>책방</span> <small style="font-size:14px;color:var(--sub)">의뢰 관리</small></a>
+    <nav><a href="#" id="logout" class="hidden">로그아웃</a></nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding:32px 20px">
+  <div id="loginBox" class="card" style="max-width:420px;margin:40px auto">
+    <h3>관리자 로그인</h3>
+    <p class="note" style="margin-top:0">'쇼츠 도우미' 사이트의 관리자 계정으로 로그인합니다.</p>
+    <form id="loginForm">
+      <label class="f">이메일<input type="email" name="email" required autocomplete="username"></label>
+      <label class="f">비밀번호<input type="password" name="password" required autocomplete="current-password"
+        style="width:100%;margin-top:6px;padding:12px 14px;font:inherit;border:1.5px solid var(--line);border-radius:10px"></label>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">로그인</button>
+    </form>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+
+  <div id="board" class="hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <h2 style="margin:0">의뢰 목록 <span class="badge" id="count"></span></h2>
+      <div>
+        <select id="filter" style="width:auto;margin:0">
+          <option value="">전체</option><option>접수</option><option>상담중</option><option>샘플제작</option>
+          <option>제작중</option><option>납품완료</option><option>취소</option>
+        </select>
+        <button class="btn ghost" id="reload" style="padding:10px 16px">새로 고침</button>
+      </div>
+    </div>
+    <div class="msg" id="boardMsg"></div>
+    <div style="overflow-x:auto">
+      <table class="orders">
+        <thead><tr><th>접수일</th><th>상태</th><th>책 제목</th><th>의뢰인</th><th>연락처</th><th>상품</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="card detail hidden" id="detail" style="margin-top:16px"></div>
+  </div>
+</main>
+<script type="module">
+// 1분 책방 의뢰 관리: 관리자(public.is_admin())만 의뢰를 보고 원고를 내려받을 수 있습니다.
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const CFG = window.BOOK_CONFIG || {};
+const BUCKET = CFG.BUCKET || "manuscripts";
+const sb = createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, storageKey: "book-orders-admin" },
+});
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const STATUSES = ["접수", "상담중", "샘플제작", "제작중", "납품완료", "취소"];
+const fmt = (iso) => new Date(iso).toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+const size = (n) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+function show(el, text, kind = "info") { el.textContent = text; el.className = `msg show ${kind}`; }
+function hide(el) { el.className = "msg"; }
+
+let orders = [];
+let selected = null;
+
+async function start() {
+  const { data } = await sb.auth.getSession();
+  if (data.session) enter(); else { $("#loginBox").classList.remove("hidden"); }
+}
+
+$("#loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  show($("#loginMsg"), "로그인 중…");
+  const { error } = await sb.auth.signInWithPassword({ email: fd.get("email"), password: fd.get("password") });
+  if (error) return show($("#loginMsg"), "이메일 또는 비밀번호가 맞지 않습니다.", "err");
+  hide($("#loginMsg"));
+  enter();
+});
+
+$("#logout").addEventListener("click", async (e) => { e.preventDefault(); await sb.auth.signOut(); location.reload(); });
+$("#reload").addEventListener("click", load);
+$("#filter").addEventListener("change", render);
+
+async function enter() {
+  $("#loginBox").classList.add("hidden");
+  $("#board").classList.remove("hidden");
+  $("#logout").classList.remove("hidden");
+  const { data: isAdmin } = await sb.rpc("is_admin");
+  if (!isAdmin) { show($("#boardMsg"), "이 계정은 관리자가 아닙니다. 쇼츠 도우미에서 관리자로 지정된 계정으로 로그인해 주세요.", "err"); return; }
+  load();
+}
+
+async function load() {
+  show($("#boardMsg"), "불러오는 중…");
+  const { data, error } = await sb.from("book_orders").select("*").order("created_at", { ascending: false });
+  if (error) return show($("#boardMsg"), `불러오지 못했습니다: ${error.message} (orders.sql 을 실행했는지 확인해 주세요)`, "err");
+  hide($("#boardMsg"));
+  orders = data || [];
+  render();
+}
+
+function render() {
+  const f = $("#filter").value;
+  const rows = orders.filter((o) => !f || o.status === f);
+  $("#count").textContent = `${rows.length}건`;
+  $("#rows").innerHTML = rows.length ? rows.map((o) => `
+    <tr data-id="${o.id}" class="${selected === o.id ? "sel" : ""}">
+      <td>${fmt(o.created_at)}</td><td><span class="badge">${esc(o.status)}</span></td>
+      <td>${esc(o.book_title)}</td><td>${esc(o.name)}${o.org ? `<br><small>${esc(o.org)}</small>` : ""}</td>
+      <td><a href="tel:${esc(o.phone.replace(/[^0-9+]/g, ""))}">${esc(o.phone)}</a></td><td>${esc(o.package)}</td>
+    </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--sub)">아직 의뢰가 없습니다.</td></tr>`;
+  $("#rows").querySelectorAll("tr[data-id]").forEach((tr) => tr.addEventListener("click", () => open(tr.dataset.id)));
+}
+
+function open(id) {
+  selected = id;
+  render();
+  const o = orders.find((x) => x.id === id);
+  const d = $("#detail");
+  const line = (k, v) => (v ? `<dt>${k}</dt><dd>${v}</dd>` : "");
+  const link = (u) => (u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>` : "");
+  d.innerHTML = `
+    <h3 style="margin-top:0">${esc(o.book_title)}</h3>
+    <dl>
+      ${line("접수", new Date(o.created_at).toLocaleString("ko-KR"))}
+      ${line("의뢰인", `${esc(o.name)} (${esc(o.client_type)})`)}
+      ${line("연락처", `<a href="tel:${esc(o.phone.replace(/[^0-9+]/g, ""))}">${esc(o.phone)}</a>`)}
+      ${line("이메일", esc(o.email))}
+      ${line("소속", esc(o.org))}
+      ${line("저자", esc(o.author))}
+      ${line("출판사", esc(o.publisher))}
+      ${line("출간일", esc(o.pub_date))}
+      ${line("장르", esc(o.genre))}
+      ${line("구매 링크", link(o.buy_link))}
+      ${line("상품", esc(o.package))}
+      ${line("추가 요청", esc((o.options || []).join(", ")))}
+      ${line("원고 링크", link(o.manuscript_link))}
+      ${line("원고 파일", (o.files || []).map((f, i) => `<a href="#" data-path="${esc(f.path)}" data-name="${esc(f.name)}">⬇ ${f.role === "bgm" ? "🎵 배경음악: " : ""}${esc(f.name)}</a> <small>${size(f.size)}</small>`).join("<br>"))}
+      ${line("넣고 싶은 이야기", esc(o.highlights))}
+      ${line("피할 내용", esc(o.avoid))}
+      ${line("희망 일정", esc(o.deadline))}
+      ${line("기타", esc(o.memo))}
+    </dl>
+    <div class="row" style="margin-top:16px">
+      <label class="f">상태<select id="st">${STATUSES.map((s) => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select></label>
+      <label class="f">관리 메모<textarea id="note" style="min-height:46px">${esc(o.admin_note)}</textarea></label>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="save">저장</button>
+      <button class="btn ghost" id="export">📦 제작용 의뢰서 저장</button>
+    </div>
+    <p class="note">'제작용 의뢰서 저장'을 누르면 의뢰서 파일(.json)이 내려받기 폴더에 저장됩니다. 그 파일을 Claude에게 주면서 "이 의뢰서로 제작해 줘"라고 하면 됩니다. 원고 내려받기 주소는 7일 동안만 유효합니다.</p>
+    <div class="msg" id="detailMsg"></div>`;
+  d.classList.remove("hidden");
+  d.querySelectorAll("a[data-path]").forEach((a) => a.addEventListener("click", async (e) => {
+    e.preventDefault();
+    const { data, error } = await sb.storage.from(BUCKET).createSignedUrl(a.dataset.path, 60, { download: a.dataset.name });
+    if (error) return show($("#detailMsg"), `내려받기 실패: ${error.message}`, "err");
+    location.href = data.signedUrl;
+  }));
+  $("#save").addEventListener("click", async () => {
+    const patch = { status: $("#st").value, admin_note: $("#note").value || null };
+    const { error } = await sb.from("book_orders").update(patch).eq("id", id);
+    if (error) return show($("#detailMsg"), `저장 실패: ${error.message}`, "err");
+    Object.assign(o, patch);
+    render();
+    show($("#detailMsg"), "저장했습니다.", "ok");
+  });
+  $("#export").addEventListener("click", async () => {
+    show($("#detailMsg"), "의뢰서 파일을 만드는 중…");
+    const files = [];
+    for (const f of o.files || []) {
+      const { data, error } = await sb.storage.from(BUCKET).createSignedUrl(f.path, 7 * 24 * 3600, { download: f.name });
+      if (error) return show($("#detailMsg"), `원고 주소 만들기 실패: ${error.message}`, "err");
+      files.push({ ...f, url: data.signedUrl });
+    }
+    const pkg = o.package || "";
+    const episodes = /한 편/.test(pkg) ? 1 : /맛보기/.test(pkg) ? 3 : /기본/.test(pkg) ? 10 : /출간/.test(pkg) ? 15 : /출판사/.test(pkg) ? 5 : null;
+    const voiceOpt = (o.options || []).find((s) => s.startsWith("목소리:"));
+    const voice = voiceOpt ? voiceOpt.replace(/^목소리:\s*/, "").split(" ")[0] : "Charon";
+    const optVal = (k) => ((o.options || []).find((s) => s.startsWith(k + ":")) || "").slice(k.length + 1).trim() || null;
+    const bgmFile = files.find((f) => f.role === "bgm") || null;
+    const bgm = { mode: optVal("배경음악") || "알아서", link: optVal("배경음악 링크"), file: bgmFile };
+    const voice_note = optVal("목소리 요청");
+    const length = optVal("길이") || "1분";
+    const styleOpt = (optVal("스타일") || "").split(" ")[0];
+    const template = /^(classic|highlight_bar|podcast|booktrailer|cinematic|magazine|scripture)$/.test(styleOpt) ? styleOpt : null;
+    const META = /^(목소리|목소리 요청|배경음악|배경음악 링크|길이|스타일):/;
+    const exp = {
+      kind: "1minbook-order", version: 1, exported_at: new Date().toISOString(),
+      production: { episodes, length, template, voice, voice_note, bgm, package: pkg, options: (o.options || []).filter((s) => !META.test(s)) },
+      order: { ...o, files },
+    };
+    const day = new Date(o.created_at).toISOString().slice(0, 10).replace(/-/g, "");
+    const safe = (o.book_title || "책").replace(/[\\/:*?"<>|\s]+/g, "").slice(0, 30);
+    const blob = new Blob([JSON.stringify(exp, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = `의뢰_${day}_${safe}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    if (o.status === "접수" || o.status === "상담중") {
+      await sb.from("book_orders").update({ status: "제작중" }).eq("id", id);
+      o.status = "제작중"; render(); $("#st").value = "제작중";
+    }
+    show($("#detailMsg"), `저장했습니다: 의뢰_${day}_${safe}.json (상태를 '제작중'으로 바꿨습니다)`, "ok");
+  });
+  d.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+start();
+
+</script>
+</body>
+</html>
