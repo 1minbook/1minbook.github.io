@@ -1,0 +1,20 @@
+# Supabase 무료 프로젝트가 일주일 동안 쓰이지 않으면 멈추는 것을 막기 위해
+# 사흘마다 의뢰 저장소(쇼츠 도우미와 같은 프로젝트)에 한 번 접속합니다.
+# 공개용(anon) 키는 config.js 에 있는 것을 그대로 읽어 씁니다 (비밀 키 아님).
+name: Supabase 깨우기
+on:
+  schedule:
+    - cron: "17 0 */3 * *"   # 사흘마다 오전 9시 17분 (한국 시간)
+  workflow_dispatch: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 저장소에 접속
+        run: |
+          URL=$(grep -oE 'https://[a-z0-9]+\.supabase\.co' config.js | head -1)
+          KEY=$(grep -oE 'SUPABASE_ANON_KEY:\s*"[^"]+"' config.js | sed -E 's/.*"([^"]+)"/\1/')
+          code=$(curl -s -o /dev/null -w "%{http_code}" "$URL/rest/v1/book_orders?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+          echo "응답 코드: $code"
+          [ "$code" -lt 500 ] || { echo "Supabase 가 응답하지 않습니다. 대시보드에서 멈춤(Paused) 여부를 확인하세요."; exit 1; }
