@@ -17,4 +17,4 @@ jobs:
           KEY=$(grep -oE 'SUPABASE_ANON_KEY:\s*"[^"]+"' config.js | sed -E 's/.*"([^"]+)"/\1/')
           code=$(curl -s -o /dev/null -w "%{http_code}" "$URL/rest/v1/book_orders?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
           echo "응답 코드: $code"
-          [ "$code" -lt 500 ] || { echo "Supabase 가 응답하지 않습니다. 대시보드에서 멈춤(Paused) 여부를 확인하세요."; exit 1; }
+          [ "$code" -ge 200 ] && [ "$code" -lt 500 ] || { echo "Supabase 가 응답하지 않습니다. 대시보드에서 멈춤(Paused) 여부를 확인하세요."; exit 1; }
